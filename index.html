@@ -1733,6 +1733,76 @@ body.db-theme-january .frequency-meter:before {border-color:#ff5369}
   body.database-themed .bg {transition:none}
 }
 
+
+/* ===== DATABASE COLOR FILLS: apply the selected identity to complete surfaces ===== */
+body.database-themed:not(.db-theme-cloudflare):not(.db-theme-january) .panel,
+body.database-themed:not(.db-theme-cloudflare):not(.db-theme-january) .traffic-card,
+body.database-themed:not(.db-theme-cloudflare):not(.db-theme-january) .public-ip-card,
+body.database-themed:not(.db-theme-cloudflare):not(.db-theme-january) .subscription-card,
+body.database-themed:not(.db-theme-cloudflare):not(.db-theme-january) .database-picker,
+body.database-themed:not(.db-theme-cloudflare):not(.db-theme-january) .engine-picker,
+body.database-themed:not(.db-theme-cloudflare):not(.db-theme-january) .collapsible,
+body.database-themed:not(.db-theme-cloudflare):not(.db-theme-january) .melli-picker,
+body.database-themed:not(.db-theme-cloudflare):not(.db-theme-january) .handling-panel,
+body.database-themed:not(.db-theme-cloudflare):not(.db-theme-january) .modal-card,
+body.database-themed:not(.db-theme-cloudflare):not(.db-theme-january) .apn-modal-card {
+  background:linear-gradient(145deg,color-mix(in srgb,var(--db-accent) 21%,transparent),color-mix(in srgb,var(--db-accent) 9%,transparent) 58%,rgba(8,12,24,.92));
+}
+body.database-themed:not(.db-theme-cloudflare):not(.db-theme-january) .database-card,
+body.database-themed:not(.db-theme-cloudflare):not(.db-theme-january) .engine-card,
+body.database-themed:not(.db-theme-cloudflare):not(.db-theme-january) .country-menu,
+body.database-themed:not(.db-theme-cloudflare):not(.db-theme-january) .country-trigger,
+body.database-themed:not(.db-theme-cloudflare):not(.db-theme-january) .service-item,
+body.database-themed:not(.db-theme-cloudflare):not(.db-theme-january) .apn-item,
+body.database-themed:not(.db-theme-cloudflare):not(.db-theme-january) .subscription-meta-item,
+body.database-themed:not(.db-theme-cloudflare):not(.db-theme-january) .melli-option,
+body.database-themed:not(.db-theme-cloudflare):not(.db-theme-january) .welcome-channel,
+body.database-themed:not(.db-theme-cloudflare):not(.db-theme-january) .theme,
+body.database-themed:not(.db-theme-cloudflare):not(.db-theme-january) .btn:not(.primary) {
+  background-color:color-mix(in srgb,var(--db-accent) 13%,transparent);
+  border-color:color-mix(in srgb,var(--db-accent) 42%,transparent);
+}
+body.database-themed:not(.db-theme-cloudflare):not(.db-theme-january) .modal,
+body.database-themed:not(.db-theme-cloudflare):not(.db-theme-january) .apn-modal {
+  background:rgba(2,7,19,.78);
+}
+body.db-theme-cloudflare .modal-card,
+body.db-theme-cloudflare .apn-modal-card,
+body.db-theme-cloudflare .database-card,
+body.db-theme-cloudflare .engine-card,
+body.db-theme-cloudflare .country-trigger,
+body.db-theme-cloudflare .country-menu,
+body.db-theme-cloudflare .service-item,
+body.db-theme-cloudflare .apn-item,
+body.db-theme-cloudflare .subscription-meta-item,
+body.db-theme-cloudflare .melli-option,
+body.db-theme-cloudflare .welcome-channel,
+body.db-theme-cloudflare .theme,
+body.db-theme-cloudflare .btn:not(.primary) {
+  background-color:rgba(243,128,32,.13);
+  border-color:rgba(243,128,32,.42);
+}
+body.db-theme-cloudflare .modal-card,
+body.db-theme-cloudflare .apn-modal-card {background:linear-gradient(145deg,#292929,#101010)}
+body.db-theme-january .modal-card,
+body.db-theme-january .apn-modal-card,
+body.db-theme-january .database-card,
+body.db-theme-january .engine-card,
+body.db-theme-january .country-trigger,
+body.db-theme-january .country-menu,
+body.db-theme-january .service-item,
+body.db-theme-january .apn-item,
+body.db-theme-january .subscription-meta-item,
+body.db-theme-january .melli-option,
+body.db-theme-january .welcome-channel,
+body.db-theme-january .theme,
+body.db-theme-january .btn:not(.primary) {
+  background-color:rgba(190,0,25,.15);
+  border-color:rgba(255,35,55,.38);
+}
+body.db-theme-january .modal-card,
+body.db-theme-january .apn-modal-card {background:linear-gradient(145deg,#171717,#050505)}
+
 </style>
 </head>
   
@@ -2308,7 +2378,7 @@ const COUNTRY_CONFIG_BASE_URL =
 
 // Verified files currently present in darkvpnTG/E-LITE/EPN.
 const COUNTRY_FILE_CODES = [
-  "BE", "CH", "DE", "FI", "FR", "GB", "HK",
+  "BE", "CH", "DE", "EE", "FI", "FR", "GB", "HK",
   "JP", "NL", "RU", "SE", "SG", "TR", "OM", "US"
 ];
 
@@ -2330,20 +2400,20 @@ let databaseTimer = null;
 let databaseCloseTimer = null;
 
 const countryNames = {
-  CA:"کانادا", US:"ایالات متحده", DE:"آلمان", FR:"فرانسه",
-  GB:"بریتانیا", UK:"بریتانیا", NL:"هلند",
-  BE:"بلژیک", AT:"اتریش", AU:"استرالیا", CH:"سوئیس",
-  ES:"اسپانیا", FI:"فنلاند", IN:"هند", IT:"ایتالیا", JP:"ژاپن",
-  PL:"لهستان", RO:"رومانی", AE:"امارات متحده عربی", TR:"ترکیه",
-  RS:"صربستان", UA:"اوکراین", IL:"اسرائیل", KR:"کره جنوبی",
-  SE:"سوئد", HK:"هنگ‌کنگ", SG:"سنگاپور", BR:"برزیل",
-  MX:"مکزیک", ZA:"آفریقای جنوبی", CZ:"چک", NO:"نروژ",
-  DK:"دانمارک", IE:"ایرلند", PT:"پرتغال", GR:"یونان",
-  BG:"بلغارستان", HR:"کرواسی", CY:"قبرس", LU:"لوکزامبورگ",
-  LT:"لیتوانی", LV:"لتونی", EE:"استونی", IS:"ایسلند",
-  ID:"اندونزی", MY:"مالزی", TH:"تایلند", VN:"ویتنام",
-  PH:"فیلیپین", TW:"تایوان", AR:"آرژانتین", CL:"شیلی",
-  CO:"کلمبیا", NZ:"نیوزیلند"
+  <CA:"Canada", US:"United States", DE:"Germany", FR:"France",
+GB:"United Kingdom", UK:"United Kingdom", NL:"Netherlands",
+BE:"Belgium", AT:"Austria", AU:"Australia", CH:"Switzerland",
+ES:"Spain", FI:"Finland", IN:"India", IT:"Italy", JP:"Japan",
+PL:"Poland", RO:"Romania", AE:"United Arab Emirates", TR:"Turkey",
+RS:"Serbia", UA:"Ukraine", IL:"Israel", KR:"South Korea",
+SE:"Sweden", HK:"Hong Kong", SG:"Singapore", BR:"Brazil",
+MX:"Mexico", ZA:"South Africa", CZ:"Czechia", NO:"Norway",
+DK:"Denmark", IE:"Ireland", PT:"Portugal", GR:"Greece",
+BG:"Bulgaria", HR:"Croatia", CY:"Cyprus", LU:"Luxembourg",
+LT:"Lithuania", LV:"Latvia", EE:"Estonia", IS:"Iceland",
+ID:"Indonesia", MY:"Malaysia", TH:"Thailand", VN:"Vietnam",
+PH:"Philippines", TW:"Taiwan", AR:"Argentina", CL:"Chile",
+CO:"Colombia", NZ:"New Zealand"
 };
 
 function getCountryName(code) {
@@ -2884,8 +2954,9 @@ async function startEndpointScan() {
     const sourceConfigs = raw.split(/\r?\n/).map(line => line.trim()).filter(line => /^vless:\/\//i.test(line));
     if (!sourceConfigs.length) throw new Error("هیچ کانفیگ vless:// داخل فایل " + countryFile + " پیدا نشد.");
 
-    // Use the requested service label for the selected connection engine.
-    // Numbering starts at 1 for every country and follows that country's config order.
+    // One source VLESS link becomes six variants. Only the URI port is changed.
+    const sourceConfig = sourceConfigs[0].split("#", 1)[0];
+    const ports = [443, 8443, 2053, 2083, 2087, 2096];
     const countryFlag = getCountryFlag(selectedCountry);
     const serviceLabels = {
       "Tor": "Tor",
@@ -2896,12 +2967,15 @@ async function startEndpointScan() {
       "AMNEZIA VPN": "Amnezia",
       "Hotspot VPN": "Hotspot Shield"
     };
-    const serviceLabel = serviceLabels[selectedEngine] || selectedEngine;
-    const configs = sourceConfigs.map((config, index) => {
-      const uriWithoutRemark = config.split("#", 1)[0];
-      const remark = countryFlag + "@DarkvpnTG • " + serviceLabel +
-        " Service - No. " + (index + 1);
-      return uriWithoutRemark + "#" + encodeURIComponent(remark);
+    const serviceLabel = (serviceLabels[selectedEngine] || selectedEngine) + " Service";
+    const authorityMatch = sourceConfig.match(/^(vless:\/\/[^/?#]+):\d+(?=[/?#]|$)/i);
+    if (!authorityMatch) throw new Error("پورت کانفیگ VLESS قابل تشخیص نیست. آدرس باید به شکل vless://UUID@HOST:PORT باشد.");
+
+    const configs = ports.map((port, index) => {
+      const changedPortConfig = authorityMatch[1] + ":" + port + sourceConfig.slice(authorityMatch[0].length);
+      const number = String(index + 1).padStart(2, "0");
+      const remark = countryFlag + "@DarkvpnTG (" + serviceLabel + ") • " + number;
+      return changedPortConfig + "#" + encodeURIComponent(remark);
     });
 
     countryConfigs.set(selectedCountry, configs);
