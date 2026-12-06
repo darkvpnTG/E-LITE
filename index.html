@@ -2455,8 +2455,8 @@ function applyProxyIPToWsPath(config, proxyIP) {
   const wsPath = questionIndex >= 0 ? pathValue.slice(0, questionIndex) : pathValue;
   const nestedQuery = questionIndex >= 0 ? pathValue.slice(questionIndex + 1) : "";
   const pathParams = new URLSearchParams(nestedQuery);
-  pathParams.set("proxyip", proxyIP);
-  url.searchParams.set("path", wsPath + "?" + pathParams.toString());
+  pathParams.set("", proxyIP);
+  url.searchParams.set("path", wsPath + "" + pathParams.toString());
   return url.toString();
 }
 
