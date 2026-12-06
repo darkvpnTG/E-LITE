@@ -1841,12 +1841,7 @@ body.db-theme-january .apn-modal-card {background:linear-gradient(145deg,#171717
   border-radius:10px;overflow:hidden;
   border:1px solid rgba(255,255,255,.22);
   box-shadow:0 5px 15px rgba(0,0,0,.24);
-  animation:flagBreeze 3.8s ease-in-out infinite;
-  transform-origin:50% 50%;
-  will-change:transform,filter;
 }
-.country-option:nth-child(3n+2) .country-flag{animation-delay:-1.1s}
-.country-option:nth-child(3n) .country-flag{animation-delay:-2.2s}
 .country-flag-img{width:100%;height:100%;object-fit:cover;display:block}
 .country-option-ping{
   margin:0;padding:5px 9px;
@@ -1857,19 +1852,13 @@ body.db-theme-january .apn-modal-card {background:linear-gradient(145deg,#171717
   direction:ltr;white-space:nowrap;
 }
 .country-option-ping.pending{color:#b7c4d2}
-@keyframes flagBreeze{
-  0%,100%{transform:perspective(500px) rotateY(-2deg) skewY(0deg);filter:brightness(1)}
-  25%{transform:perspective(500px) rotateY(5deg) skewY(-1.5deg);filter:brightness(1.05)}
-  50%{transform:perspective(500px) rotateY(-4deg) skewY(1.2deg);filter:brightness(1.02)}
-  75%{transform:perspective(500px) rotateY(3deg) skewY(-.8deg);filter:brightness(1.06)}
-}
+
 @media(max-width:420px){
   .country-menu{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px;padding:8px}
   .country-option{min-height:91px;padding:8px 5px}
   .country-flag{height:52px}
   .country-option-ping{font-size:10px;padding:4px 7px}
 }
-@media(prefers-reduced-motion:reduce){.country-flag{animation:none}}
 
 </style>
 </head>
@@ -2447,7 +2436,7 @@ const REGION_MAP_URL = COUNTRY_CONFIG_BASE_URL + "region.mp";
 
 // Verified files currently present in darkvpnTG/E-LITE/EPN.
 const COUNTRY_FILE_CODES = [
-  "BE", "CH", "DE", "FI", "FR", "GB", "HK",
+  "BE", "CH", "DE", "EE", "FI", "FR", "GB", "HK",
   "JP", "NL", "RU", "SE", "SG", "TR", "OM", "US"
 ];
 
@@ -2469,20 +2458,20 @@ let databaseTimer = null;
 let databaseCloseTimer = null;
 
 const countryNames = {
-  CA:"کانادا", US:"ایالات متحده", DE:"آلمان", FR:"فرانسه",
-  GB:"بریتانیا", UK:"بریتانیا", NL:"هلند",
-  BE:"بلژیک", AT:"اتریش", AU:"استرالیا", CH:"سوئیس",
-  ES:"اسپانیا", FI:"فنلاند", IN:"هند", IT:"ایتالیا", JP:"ژاپن",
-  PL:"لهستان", RO:"رومانی", AE:"امارات متحده عربی", TR:"ترکیه",
-  RS:"صربستان", UA:"اوکراین", IL:"اسرائیل", KR:"کره جنوبی",
-  SE:"سوئد", HK:"هنگ‌کنگ", SG:"سنگاپور", BR:"برزیل",
-  MX:"مکزیک", ZA:"آفریقای جنوبی", CZ:"چک", NO:"نروژ",
-  DK:"دانمارک", IE:"ایرلند", PT:"پرتغال", GR:"یونان",
-  BG:"بلغارستان", HR:"کرواسی", CY:"قبرس", LU:"لوکزامبورگ",
-  LT:"لیتوانی", LV:"لتونی", EE:"استونی", IS:"ایسلند",
-  ID:"اندونزی", MY:"مالزی", TH:"تایلند", VN:"ویتنام",
-  PH:"فیلیپین", TW:"تایوان", AR:"آرژانتین", CL:"شیلی",
-  CO:"کلمبیا", NZ:"نیوزیلند"
+CA:"Canada", US:"United States", DE:"Germany", FR:"France",
+GB:"United Kingdom", UK:"United Kingdom", NL:"Netherlands",
+BE:"Belgium", AT:"Austria", AU:"Australia", CH:"Switzerland",
+ES:"Spain", FI:"Finland", IN:"India", IT:"Italy", JP:"Japan",
+PL:"Poland", RO:"Romania", AE:"United Arab Emirates", TR:"Turkey",
+RS:"Serbia", UA:"Ukraine", IL:"Israel", KR:"South Korea",
+SE:"Sweden", HK:"Hong Kong", SG:"Singapore", BR:"Brazil",
+MX:"Mexico", ZA:"South Africa", CZ:"Czechia", NO:"Norway",
+DK:"Denmark", IE:"Ireland", PT:"Portugal", GR:"Greece",
+BG:"Bulgaria", HR:"Croatia", CY:"Cyprus", LU:"Luxembourg",
+LT:"Lithuania", LV:"Latvia", EE:"Estonia", IS:"Iceland",
+ID:"Indonesia", MY:"Malaysia", TH:"Thailand", VN:"Vietnam",
+PH:"Philippines", TW:"Taiwan", AR:"Argentina", CL:"Chile",
+CO:"Colombia", NZ:"New Zealand"
 };
 
 function getCountryName(code) {
@@ -2511,20 +2500,30 @@ async function loadRegionProxyMap() {
   return map;
 }
 
-// Inject proxyip into the nested query string inside the WebSocket path.
+// Append only a private/internal IPv4 address from EPN/region.mp to the WS path.
+function isInternalIPv4(value) {
+  const parts = String(value || "").trim().split(".");
+  if (parts.length !== 4 || parts.some(part => !/^\d{1,3}$/.test(part) || Number(part) > 255)) return false;
+  const [a,b] = parts.map(Number);
+  return a === 10 ||
+    (a === 172 && b >= 16 && b <= 31) ||
+    (a === 192 && b === 168) ||
+    (a === 100 && b >= 64 && b <= 127);
+}
+
 function applyProxyIPToWsPath(config, proxyIP) {
   const url = new URL(config);
   const pathValue = url.searchParams.get("path");
   if (!pathValue) {
     throw new Error("در کانفیگ VLESS پارامتر path مربوط به WebSocket پیدا نشد.");
   }
+  if (!isInternalIPv4(proxyIP)) {
+    throw new Error("آدرس ثبت‌شده برای این کشور در region.mp یک IP داخلی معتبر نیست.");
+  }
 
-  const questionIndex = pathValue.indexOf("?");
-  const wsPath = questionIndex >= 0 ? pathValue.slice(0, questionIndex) : pathValue;
-  const nestedQuery = questionIndex >= 0 ? pathValue.slice(questionIndex + 1) : "";
-  const pathParams = new URLSearchParams(nestedQuery);
-  pathParams.set("proxyip", proxyIP);
-  url.searchParams.set("path", wsPath + "?" + pathParams.toString());
+  // Remove any old nested query (including ?proxyip=...) and append the IP as path text.
+  const cleanPath = pathValue.split("?", 1)[0].replace(/\/+$/, "");
+  url.searchParams.set("path", cleanPath + "/" + proxyIP);
   return url.toString();
 }
 
