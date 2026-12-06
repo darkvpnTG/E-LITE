@@ -2231,7 +2231,6 @@ body.db-theme-january .apn-modal-card {background:linear-gradient(145deg,#171717
       <button class="engine-card" type="button" data-engine="Tor"><span class="engine-icon"><img src="https://www.google.com/s2/favicons?domain=torproject.org&sz=128" alt="Tor"></span><span class="engine-name">Tor Service</span><span class="engine-code">TOR</span></button>
       <button class="engine-card" type="button" data-engine="SSH"><span class="engine-icon"><img src="https://www.google.com/s2/favicons?domain=ssh.com&sz=128" alt="SSH"></span><span class="engine-name">SSH Service</span><span class="engine-code">SSH</span></button>
       <button class="engine-card" type="button" data-engine="SSTP"><span class="engine-icon"><img src="https://www.google.com/s2/favicons?domain=microsoft.com&sz=128" alt="SSTP"></span><span class="engine-name">SSTP Service</span><span class="engine-code">SSTP</span></button>
-      <button class="engine-card" type="button" data-engine="Surfshark"><span class="engine-icon"><img src="https://www.google.com/s2/favicons?domain=surfshark.com&sz=128" alt="SurfShark"></span><span class="engine-name">Surfshark Service</span><span class="engine-code">SUK</span></button>
       <button class="engine-card" type="button" data-engine="ARGO VPN"><span class="engine-icon"><img src="https://dl.memuplay.com/new_market/img/com.filtershekanha.argovpn.icon.2022-12-24-10-46-19.png" alt="Argo VPN" loading="lazy"></span><span class="engine-name">Argo Service</span><span class="engine-code">ARGO</span></button>
       <button class="engine-card" type="button" data-engine="PSIPHON"><span class="engine-icon"><img src="https://www.google.com/s2/favicons?domain=psiphon.ca&sz=128" alt="PSIPHON"></span><span class="engine-name">Psiphon Service</span><span class="engine-code">PSI</span></button>
       <button class="engine-card" type="button" data-engine="AMNEZIA VPN"><span class="engine-icon"><img src="https://www.google.com/s2/favicons?domain=amnezia.org&sz=128" alt="AMNEZIA VPN"></span><span class="engine-name">Amnezia Service</span><span class="engine-code">AMNEZIA</span></button>
@@ -2365,7 +2364,7 @@ body.db-theme-january .apn-modal-card {background:linear-gradient(145deg,#171717
 <footer class="foot">
   <div class="motto">𝐃𝐚𝐫𝐤ᵛᵖⁿ</div>
   <div class="team">Powered by Team DARK VPN</div>
-  <small>version system 3.0.1</small>
+  <small>version system 2.2.9</small>
 </footer>
 
 </main>
@@ -2376,11 +2375,12 @@ body.db-theme-january .apn-modal-card {background:linear-gradient(145deg,#171717
 
 const COUNTRY_CONFIG_BASE_URL =
   "https://raw.githubusercontent.com/darkvpnTG/E-LITE/main/EPN/";
+const REGION_MAP_URL = COUNTRY_CONFIG_BASE_URL + "region.mp";
 
 // Verified files currently present in darkvpnTG/E-LITE/EPN.
 const COUNTRY_FILE_CODES = [
-  "BE", "CH", "DE", "EE", "FI", "FR", "GB", "HK",
-  "JP", "NL", "RU", "PL", "SE", "SG", "TR", "US"
+  "BE", "CH", "DE", "FI", "FR", "GB", "HK",
+  "JP", "NL", "RU", "SE", "SG", "TR", "OM", "US"
 ];
 
 const $ = id => document.getElementById(id);
@@ -2401,20 +2401,20 @@ let databaseTimer = null;
 let databaseCloseTimer = null;
 
 const countryNames = {
-CA:"Canada", US:"United States", DE:"Germany", FR:"France",
-GB:"United Kingdom", UK:"United Kingdom", NL:"Netherlands",
-BE:"Belgium", AT:"Austria", AU:"Australia", CH:"Switzerland",
-ES:"Spain", FI:"Finland", IN:"India", IT:"Italy", JP:"Japan",
-PL:"Poland", RO:"Romania", AE:"United Arab Emirates", TR:"Turkey",
-RS:"Serbia", UA:"Ukraine", IL:"Israel", KR:"South Korea",
-SE:"Sweden", HK:"Hong Kong", SG:"Singapore", BR:"Brazil",
-MX:"Mexico", ZA:"South Africa", CZ:"Czechia", NO:"Norway",
-DK:"Denmark", IE:"Ireland", RU:"Russia", PT:"Portugal", GR:"Greece",
-BG:"Bulgaria", HR:"Croatia", CY:"Cyprus", LU:"Luxembourg",
-LT:"Lithuania", LV:"Latvia", EE:"Estonia", IS:"Iceland",
-ID:"Indonesia", MY:"Malaysia", TH:"Thailand", VN:"Vietnam",
-PH:"Philippines", TW:"Taiwan", AR:"Argentina", CL:"Chile",
-CO:"Colombia", NZ:"New Zealand"
+  CA:"کانادا", US:"ایالات متحده", DE:"آلمان", FR:"فرانسه",
+  GB:"بریتانیا", UK:"بریتانیا", NL:"هلند",
+  BE:"بلژیک", AT:"اتریش", AU:"استرالیا", CH:"سوئیس",
+  ES:"اسپانیا", FI:"فنلاند", IN:"هند", IT:"ایتالیا", JP:"ژاپن",
+  PL:"لهستان", RO:"رومانی", AE:"امارات متحده عربی", TR:"ترکیه",
+  RS:"صربستان", UA:"اوکراین", IL:"اسرائیل", KR:"کره جنوبی",
+  SE:"سوئد", HK:"هنگ‌کنگ", SG:"سنگاپور", BR:"برزیل",
+  MX:"مکزیک", ZA:"آفریقای جنوبی", CZ:"چک", NO:"نروژ",
+  DK:"دانمارک", IE:"ایرلند", PT:"پرتغال", GR:"یونان",
+  BG:"بلغارستان", HR:"کرواسی", CY:"قبرس", LU:"لوکزامبورگ",
+  LT:"لیتوانی", LV:"لتونی", EE:"استونی", IS:"ایسلند",
+  ID:"اندونزی", MY:"مالزی", TH:"تایلند", VN:"ویتنام",
+  PH:"فیلیپین", TW:"تایوان", AR:"آرژانتین", CL:"شیلی",
+  CO:"کلمبیا", NZ:"نیوزیلند"
 };
 
 function getCountryName(code) {
@@ -2425,6 +2425,39 @@ function getCountryName(code) {
   } catch (_) {
     return code;
   }
+}
+
+// Read country-to-proxy IP mappings from EPN/region.mp.
+async function loadRegionProxyMap() {
+  const response = await fetch(REGION_MAP_URL + "?v=" + Date.now(), {cache:"no-store"});
+  if (!response.ok) {
+    throw new Error("دریافت فایل region.mp از پوشه EPN ناموفق بود (HTTP " + response.status + ").");
+  }
+
+  const raw = (await response.text()).replace(/^\uFEFF/, "");
+  const map = new Map();
+  raw.split(/\r?\n/).forEach(line => {
+    const match = line.trim().match(/^\{([A-Z]{2})\}\s+(\S+)$/i);
+    if (match) map.set(match[1].toUpperCase(), match[2]);
+  });
+  return map;
+}
+
+// Inject proxyip into the nested query string inside the WebSocket path.
+function applyProxyIPToWsPath(config, proxyIP) {
+  const url = new URL(config);
+  const pathValue = url.searchParams.get("path");
+  if (!pathValue) {
+    throw new Error("در کانفیگ VLESS پارامتر path مربوط به WebSocket پیدا نشد.");
+  }
+
+  const questionIndex = pathValue.indexOf("?");
+  const wsPath = questionIndex >= 0 ? pathValue.slice(0, questionIndex) : pathValue;
+  const nestedQuery = questionIndex >= 0 ? pathValue.slice(questionIndex + 1) : "";
+  const pathParams = new URLSearchParams(nestedQuery);
+  pathParams.set("proxyip", proxyIP);
+  url.searchParams.set("path", wsPath + "?" + pathParams.toString());
+  return url.toString();
 }
 
 function setStatus(message, error=false) {
@@ -2955,8 +2988,13 @@ async function startEndpointScan() {
     const sourceConfigs = raw.split(/\r?\n/).map(line => line.trim()).filter(line => /^vless:\/\//i.test(line));
     if (!sourceConfigs.length) throw new Error("هیچ کانفیگ vless:// داخل فایل " + countryFile + " پیدا نشد.");
 
-    // One source VLESS link becomes six variants. Only the URI port is changed.
-    const sourceConfig = sourceConfigs[0].split("#", 1)[0];
+    const regionProxyMap = await loadRegionProxyMap();
+    const proxyIP = regionProxyMap.get(selectedCountry);
+    if (!proxyIP) throw new Error("برای کشور " + selectedCountry + " در فایل region.mp آدرس proxyip ثبت نشده است.");
+
+    // One source VLESS link becomes six variants. Inject the region proxy IP
+    // into the nested WebSocket path query, then vary only the URI port.
+    const sourceConfig = applyProxyIPToWsPath(sourceConfigs[0].split("#", 1)[0], proxyIP);
     const ports = [443, 8443, 2053, 2083, 2087, 2096];
     const countryFlag = getCountryFlag(selectedCountry);
     const serviceLabels = {
