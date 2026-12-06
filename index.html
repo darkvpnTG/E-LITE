@@ -1803,6 +1803,74 @@ body.db-theme-january .btn:not(.primary) {
 body.db-theme-january .modal-card,
 body.db-theme-january .apn-modal-card {background:linear-gradient(145deg,#171717,#050505)}
 
+
+/* FLAG GRID COUNTRY SELECTOR */
+.country-trigger{display:none!important}
+.country-picker{width:100%}
+.country-menu{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  max-height:min(58vh,520px);
+  overflow-y:auto;
+  padding:12px;
+  margin-top:8px;
+  background:rgba(9,18,34,.72);
+  border:1px solid rgba(135,207,255,.2);
+}
+.country-menu[hidden]{display:none!important}
+.country-option{
+  min-width:0;
+  min-height:104px;
+  padding:10px 7px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:9px;
+  border:1px solid rgba(151,207,255,.22);
+  border-radius:15px;
+  background:linear-gradient(145deg,rgba(49,83,119,.34),rgba(12,27,48,.78));
+  text-align:center;
+  transition:border-color .22s,background .22s,box-shadow .22s,transform .22s;
+}
+.country-option:hover{transform:translateY(-2px);border-color:#72dfff88}
+.country-option.active{border-color:#8ce7ff;background:rgba(60,158,198,.22);box-shadow:0 0 0 2px #78dfff20,0 0 22px #55cfff25}
+.country-flag{
+  width:100%;height:62px;min-width:0;
+  border-radius:10px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 5px 15px rgba(0,0,0,.24);
+  animation:flagBreeze 3.8s ease-in-out infinite;
+  transform-origin:50% 50%;
+  will-change:transform,filter;
+}
+.country-option:nth-child(3n+2) .country-flag{animation-delay:-1.1s}
+.country-option:nth-child(3n) .country-flag{animation-delay:-2.2s}
+.country-flag-img{width:100%;height:100%;object-fit:cover;display:block}
+.country-option-ping{
+  margin:0;padding:5px 9px;
+  border-radius:8px;
+  font-size:11px;font-weight:900;
+  color:#9deaff;background:rgba(65,190,235,.1);
+  border:1px solid rgba(86,214,255,.24);
+  direction:ltr;white-space:nowrap;
+}
+.country-option-ping.pending{color:#b7c4d2}
+@keyframes flagBreeze{
+  0%,100%{transform:perspective(500px) rotateY(-2deg) skewY(0deg);filter:brightness(1)}
+  25%{transform:perspective(500px) rotateY(5deg) skewY(-1.5deg);filter:brightness(1.05)}
+  50%{transform:perspective(500px) rotateY(-4deg) skewY(1.2deg);filter:brightness(1.02)}
+  75%{transform:perspective(500px) rotateY(3deg) skewY(-.8deg);filter:brightness(1.06)}
+}
+@media(max-width:420px){
+  .country-menu{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px;padding:8px}
+  .country-option{min-height:91px;padding:8px 5px}
+  .country-flag{height:52px}
+  .country-option-ping{font-size:10px;padding:4px 7px}
+}
+@media(prefers-reduced-motion:reduce){.country-flag{animation:none}}
+
 </style>
 </head>
   
@@ -2245,7 +2313,7 @@ body.db-theme-january .apn-modal-card {background:linear-gradient(145deg,#171717
 
       <div class="country-picker" id="countryPicker">
         <button class="country-trigger" id="countryTrigger" type="button"
-          disabled aria-haspopup="listbox" aria-expanded="false">
+          disabled aria-haspopup="listbox" aria-expanded="false" aria-hidden="true" tabindex="-1">
           <span class="country-current-flag">
             <img id="countryCurrentFlag" src="" alt="" hidden>
           </span>
@@ -2262,7 +2330,7 @@ body.db-theme-january .apn-modal-card {background:linear-gradient(145deg,#171717
         <option value="">ابتدا دیتابیس انتخاب کنید</option>
       </select>
 
-      <span class="hint">پس از انتخاب کشور، اطلاعات اشتراک و گزینه جستجوی سرور نمایش داده می‌شود.</span>
+      <span class="hint">برای ادامه، روی پرچم کشور موردنظر بزنید؛ پینگ هر کشور زیر پرچم نمایش داده می‌شود.</span>
 
       <div class="subscription-card" id="subscriptionCard" hidden>
         <div class="subscription-head">
@@ -2379,7 +2447,7 @@ const REGION_MAP_URL = COUNTRY_CONFIG_BASE_URL + "region.mp";
 
 // Verified files currently present in darkvpnTG/E-LITE/EPN.
 const COUNTRY_FILE_CODES = [
-  "BE", "CH", "DE", "EE", "FI", "FR", "GB", "HK",
+  "BE", "CH", "DE", "FI", "FR", "GB", "HK",
   "JP", "NL", "RU", "SE", "SG", "TR", "OM", "US"
 ];
 
@@ -2401,20 +2469,20 @@ let databaseTimer = null;
 let databaseCloseTimer = null;
 
 const countryNames = {
-CA:"Canada", US:"United States", DE:"Germany", FR:"France",
-GB:"United Kingdom", UK:"United Kingdom", NL:"Netherlands",
-BE:"Belgium", AT:"Austria", AU:"Australia", CH:"Switzerland",
-ES:"Spain", FI:"Finland", IN:"India", IT:"Italy", JP:"Japan",
-PL:"Poland", RO:"Romania", AE:"United Arab Emirates", TR:"Turkey",
-RS:"Serbia", UA:"Ukraine", IL:"Israel", KR:"South Korea",
-SE:"Sweden", HK:"Hong Kong", SG:"Singapore", BR:"Brazil",
-MX:"Mexico", ZA:"South Africa", CZ:"Czechia", NO:"Norway",
-DK:"Denmark", IE:"Ireland", PT:"Portugal", GR:"Greece",
-BG:"Bulgaria", HR:"Croatia", CY:"Cyprus", LU:"Luxembourg",
-LT:"Lithuania", LV:"Latvia", EE:"Estonia", IS:"Iceland",
-ID:"Indonesia", MY:"Malaysia", TH:"Thailand", VN:"Vietnam",
-PH:"Philippines", TW:"Taiwan", AR:"Argentina", CL:"Chile",
-CO:"Colombia", NZ:"New Zealand"
+  CA:"کانادا", US:"ایالات متحده", DE:"آلمان", FR:"فرانسه",
+  GB:"بریتانیا", UK:"بریتانیا", NL:"هلند",
+  BE:"بلژیک", AT:"اتریش", AU:"استرالیا", CH:"سوئیس",
+  ES:"اسپانیا", FI:"فنلاند", IN:"هند", IT:"ایتالیا", JP:"ژاپن",
+  PL:"لهستان", RO:"رومانی", AE:"امارات متحده عربی", TR:"ترکیه",
+  RS:"صربستان", UA:"اوکراین", IL:"اسرائیل", KR:"کره جنوبی",
+  SE:"سوئد", HK:"هنگ‌کنگ", SG:"سنگاپور", BR:"برزیل",
+  MX:"مکزیک", ZA:"آفریقای جنوبی", CZ:"چک", NO:"نروژ",
+  DK:"دانمارک", IE:"ایرلند", PT:"پرتغال", GR:"یونان",
+  BG:"بلغارستان", HR:"کرواسی", CY:"قبرس", LU:"لوکزامبورگ",
+  LT:"لیتوانی", LV:"لتونی", EE:"استونی", IS:"ایسلند",
+  ID:"اندونزی", MY:"مالزی", TH:"تایلند", VN:"ویتنام",
+  PH:"فیلیپین", TW:"تایوان", AR:"آرژانتین", CL:"شیلی",
+  CO:"کلمبیا", NZ:"نیوزیلند"
 };
 
 function getCountryName(code) {
@@ -2455,8 +2523,8 @@ function applyProxyIPToWsPath(config, proxyIP) {
   const wsPath = questionIndex >= 0 ? pathValue.slice(0, questionIndex) : pathValue;
   const nestedQuery = questionIndex >= 0 ? pathValue.slice(questionIndex + 1) : "";
   const pathParams = new URLSearchParams(nestedQuery);
-  pathParams.set("", proxyIP);
-  url.searchParams.set("path", wsPath + "" + pathParams.toString());
+  pathParams.set("proxyip", proxyIP);
+  url.searchParams.set("path", wsPath + "?" + pathParams.toString());
   return url.toString();
 }
 
@@ -2830,14 +2898,12 @@ async function loadLocations() {
       flag.onerror = () => { flag.style.display = "none"; flagFrame.textContent = getCountryFlag(code); };
       flagFrame.appendChild(flag);
 
-      const name = document.createElement("span");
-      name.className = "country-option-name";
-      name.textContent = getCountryName(code);
       const ping = document.createElement("span");
       ping.className = "country-option-ping pending";
       ping.textContent = "در انتظار";
+      item.setAttribute("aria-label", getCountryName(code) + " - پینگ در انتظار");
 
-      item.append(flagFrame, name, ping);
+      item.append(flagFrame, ping);
       item.addEventListener("click", () => selectCountry(code));
       menu.appendChild(item);
     });
@@ -2860,6 +2926,7 @@ async function loadLocations() {
       if (ping) {
         ping.classList.remove("pending");
         ping.textContent = pingValue + " ms";
+        item.setAttribute("aria-label", getCountryName(code) + " - " + pingValue + " ms");
       }
       setStatus("تست پینگ " + getCountryName(code) + ": " + pingValue + " ms  •  " + (index + 1) + " از " + countries.length);
       if (index < countries.length - 1) await new Promise(resolve => setTimeout(resolve, 1000));
@@ -3198,11 +3265,7 @@ $("countryTrigger").addEventListener("click", () => {
   $("countryPicker").classList.toggle("menu-open", opening);
 });
 
-document.addEventListener("click", event => {
-  if (!$("countryPicker").contains(event.target)) {
-    closeCountryMenu();
-  }
-});
+// Country tiles remain visible until a country is selected; no dropdown dismissal on outside taps.
 
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
