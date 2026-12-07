@@ -2433,6 +2433,7 @@ body.db-theme-january .apn-modal-card {background:linear-gradient(145deg,#171717
 const COUNTRY_CONFIG_BASE_URL =
   "https://raw.githubusercontent.com/darkvpnTG/E-LITE/main/EPN/";
 const REGION_MAP_URL = COUNTRY_CONFIG_BASE_URL + "region.mp";
+const SINGLE_CONFIG_URL = COUNTRY_CONFIG_BASE_URL + "config.js";
 
 // Verified files currently present in darkvpnTG/E-LITE/EPN.
 const COUNTRY_FILE_CODES = [
@@ -2443,7 +2444,7 @@ const COUNTRY_FILE_CODES = [
 const $ = id => document.getElementById(id);
 
 let availableCountries = new Set();
-let countrySubscriptions = new Map(); // Used only to build the available-country list.
+let countrySubscriptions = new Map(); // Available locations from region.mp; all use one shared VLESS source.
 let countryConfigs = new Map();
 let selectedCountry = "";
 let endpointTimer = null;
@@ -2846,10 +2847,14 @@ async function loadLocations() {
   closeCountryMenu();
 
   try {
+    // Every location uses the same VLESS source file. Available locations
+    // are discovered from the country codes listed in region.mp.
+    const regionProxyMap = await loadRegionProxyMap();
     const subscriptions = new Map();
-    COUNTRY_FILE_CODES.forEach(code => {
-      const normalizedCode = code.toUpperCase();
-      subscriptions.set(normalizedCode, COUNTRY_CONFIG_BASE_URL + normalizedCode.toLowerCase() + ".js");
+    regionProxyMap.forEach((proxyIP, code) => {
+      if (proxyIP && /^[A-Z]{2}$/.test(code)) {
+        subscriptions.set(code, SINGLE_CONFIG_URL);
+      }
     });
 
     countrySubscriptions = subscriptions;
@@ -2895,7 +2900,7 @@ async function loadLocations() {
     if (!countries.length) {
       select.innerHTML = '<option value="">کشوری پیدا نشد</option>';
       $("countryCurrentName").textContent = "کشوری پیدا نشد";
-      setStatus("هیچ فایل کشوری با نام دوحرفی مثل de.js یا fr.js داخل پوشه EPN پیدا نشد.", true);
+      setStatus("هیچ لوکیشن معتبری در فایل region.mp پیدا نشد.", true);
       return;
     }
 
@@ -3020,7 +3025,7 @@ async function startEndpointScan() {
   $("endpointModalIcon").className = "apn-loader";
   $("endpointModalIcon").textContent = "";
   $("endpointModalTitle").textContent = "در حال دریافت کانفیگ‌ها";
-  $("endpointModalMessage").textContent = "در حال خواندن فایل کشور انتخاب‌شده از GitHub...";
+  $("endpointModalMessage").textContent = "در حال خواندن فایل مشترک config.js از GitHub...";
   $("endpointCount").hidden = true;
   $("resultDetails").hidden = true;
   $("closeEndpointSheet").hidden = true;
@@ -3029,15 +3034,15 @@ async function startEndpointScan() {
   $("endpointModal").classList.remove("hidden");
 
   try {
-    const configUrl = countrySubscriptions.get(selectedCountry);
-    if (!configUrl) throw new Error("آدرس فایل این کشور در پوشه EPN پیدا نشد.");
-    const countryFile = selectedCountry.toLowerCase() + ".js";
-    const response = await fetch(configUrl + "?v=" + Date.now(), {cache:"no-store"});
-    if (!response.ok) throw new Error("دریافت فایل " + countryFile + " از پوشه EPN ناموفق بود (HTTP " + response.status + ").");
+    if (!countrySubscriptions.has(selectedCountry)) {
+      throw new Error("لوکیشن انتخاب‌شده در فایل region.mp موجود نیست.");
+    }
+    const response = await fetch(SINGLE_CONFIG_URL + "?v=" + Date.now(), {cache:"no-store"});
+    if (!response.ok) throw new Error("دریافت فایل config.js از پوشه EPN ناموفق بود (HTTP " + response.status + ").");
 
     const raw = (await response.text()).replace(/^\uFEFF/, "");
     const sourceConfigs = raw.split(/\r?\n/).map(line => line.trim()).filter(line => /^vless:\/\//i.test(line));
-    if (!sourceConfigs.length) throw new Error("هیچ کانفیگ vless:// داخل فایل " + countryFile + " پیدا نشد.");
+    if (!sourceConfigs.length) throw new Error("هیچ کانفیگ vless:// داخل فایل config.js پیدا نشد.");
 
     const regionProxyMap = await loadRegionProxyMap();
     const proxyIP = regionProxyMap.get(selectedCountry);
