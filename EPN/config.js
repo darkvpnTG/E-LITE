@@ -1,0 +1,1 @@
+vless://333a30b4-56a0-494f-87d1-db19d6377420@cf.877774.xyz:443?path=%2F&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&host=0.designtales35053.workers.dev&fp=chrome&type=ws&allowInsecure=0&sni=0.designtales35053.workers.dev#Nova%20Worker-Free%20service%201
