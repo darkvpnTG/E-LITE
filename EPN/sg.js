@@ -1,1 +1,0 @@
-vless://7b102311-43fd-4e8f-877e-8090623c101d@cf.877774.xyz:443?path=%2Fproxyip%3D103.25.202.102&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&host=index.karim-s1990-1919.workers.dev&fp=chrome&type=ws&allowInsecure=0&sni=index.karim-s1990-1919.workers.dev#%F0%9F%9F%A2%20OMID-IRAN%20%7C%20ALL%2001
