@@ -1,1 +1,1 @@
-vless://7b102311-43fd-4e8f-877e-8090623c101d@cf.877774.xyz:443?path=%2Fproxyip%3D179.237.108.163&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&host=index.karim-s1990-1919.workers.dev&fp=chrome&type=ws&allowInsecure=0&sni=index.karim-s1990-1919.workers.dev#%F0%9F%9F%A2%20OMID-IRAN%20%7C%20ALL%2001
+vless://333a30b4-56a0-494f-87d1-db19d6377420@cf.877774.xyz:443?path=%2F&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&host=0.designtales35053.workers.dev&fp=chrome&type=ws&allowInsecure=0&sni=0.designtales35053.workers.dev#Nova%20Worker-Free%20service%201
