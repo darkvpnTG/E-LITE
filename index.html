@@ -2509,7 +2509,7 @@ function applyProxyIPToWsPath(config, proxyIP) {
   }
 
   // Ignore and replace everything previously stored in the source WS path.
-  url.searchParams.set("path", "/proxyip=" + String(proxyIP).trim());
+  url.searchParams.set("path", "/?proxyip=" + String(proxyIP).trim());
   return url.toString();
 }
 
